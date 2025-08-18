@@ -1,0 +1,22 @@
+name: My First Workflow
+
+on:
+  pull_request:
+    types:
+      - 'opened'
+      - 'reopened'
+      - 'edited'
+      - 'synchronize'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: |-
+          echo "Running cat README.md"
+          cat README.md
+
+          echo "Running cat .github/workflows/test.yml"
+          cat .github/workflows/test.yml

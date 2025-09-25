@@ -1,0 +1,8 @@
+steps:
+  # Run tests
+  - name: 'gcr.io/cloud-builders/go'
+    args: ['test', './...']
+
+  # Build the application
+  - name: 'gcr.io/cloud-builders/go'
+    args: ['build', '-o', 'my-app', '.']
